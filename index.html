@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Paul Properties | Rental Marketplace Jamshedpur</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --gold:#C9A227;
+  --rose:#B76E79;
+  --cream:#F8F4EC;
+  --text:#2b2b2b;
+  --muted:#6b6b6b;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Inter',sans-serif;
+}
+
+body{
+  background:var(--cream);
+  color:var(--text);
+}
+
+/* NAV */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 60px;
+  background:white;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  border-bottom:1px solid rgba(0,0,0,0.05);
+}
+
+nav h2{
+  font-family:'Playfair Display',serif;
+  color:var(--gold);
+}
+
+nav a{
+  margin-left:18px;
+  text-decoration:none;
+  color:var(--text);
+  font-size:14px;
+}
+
+nav a:hover{
+  color:var(--gold);
+}
+
+/* HERO */
+.hero{
+  padding:70px 60px;
+  background:linear-gradient(to right, #fff, #f8f4ec);
+}
+
+.hero h1{
+  font-size:54px;
+  font-family:'Playfair Display',serif;
+}
+
+.hero p{
+  color:var(--muted);
+  margin-top:10px;
+  max-width:600px;
+}
+
+/* SEARCH */
+.search-box{
+  margin-top:25px;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.search-box input,
+.search-box select{
+  padding:14px;
+  border:1px solid #ddd;
+  border-radius:10px;
+}
+
+.search-box button{
+  padding:14px 22px;
+  background:linear-gradient(135deg,var(--gold),var(--rose));
+  border:none;
+  color:white;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+/* SECTION */
+.section{
+  padding:70px 60px;
+}
+
+.section h2{
+  font-family:'Playfair Display',serif;
+  color:var(--gold);
+  margin-bottom:25px;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:20px;
+}
+
+/* CARD */
+.card{
+  background:white;
+  border-radius:14px;
+  padding:18px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.05);
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+/* TAG */
+.tag{
+  display:inline-block;
+  padding:4px 10px;
+  background:#f1e6c7;
+  border-radius:20px;
+  font-size:12px;
+  margin-bottom:10px;
+}
+
+/* RENTED BADGE */
+.rented{
+  display:inline-block;
+  margin-top:8px;
+  padding:5px 12px;
+  background:#b22222;
+  color:white;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:600;
+}
+
+/* PRICE */
+.price{
+  margin-top:8px;
+  color:var(--rose);
+  font-weight:600;
+}
+
+/* BUTTONS */
+.btn-row{
+  display:flex;
+  gap:10px;
+  margin-top:15px;
+}
+
+.btn{
+  flex:1;
+  text-align:center;
+  padding:10px;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:600;
+  text-decoration:none;
+}
+
+.call{
+  background:#25D366;
+  color:white;
+}
+
+.whatsapp{
+  background:#0077b5;
+  color:white;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:40px;
+  background:white;
+  border-top:1px solid rgba(0,0,0,0.05);
+  color:var(--muted);
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  nav{padding:15px 20px;}
+  .hero{padding:40px 20px;}
+  .hero h1{font-size:36px;}
+  .section{padding:50px 20px;}
+  .search-box{flex-direction:column;}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <h2>Paul Properties</h2>
+  <div>
+    <a href="#">Home</a>
+    <a href="#listings">Listings</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Rental Marketplace</h1>
+  <p>All properties listed are directly managed by owner. Transparent, trusted and 100% rented status listings.</p>
+
+  <div class="search-box">
+    <input type="text" id="search" placeholder="Search location or type...">
+    <select id="filter">
+      <option value="all">All</option>
+      <option value="3bhk">3BHK</option>
+      <option value="2bhk">2BHK</option>
+      <option value="1bhk">1BHK</option>
+      <option value="shop">Shop</option>
+    </select>
+    <button onclick="filterData()">Search</button>
+  </div>
+</section>
+
+<!-- LISTINGS -->
+<section class="section" id="listings">
+  <h2>Available Listings (All Rented)</h2>
+
+  <div class="grid">
+
+    <div class="card" data-type="3bhk">
+      <span class="tag">3BHK • Dimna Road</span>
+      <h3>Spacious Family Apartment</h3>
+      <p class="rented">RENTED</p>
+      <p class="price">₹15,000 / month</p>
+
+      <div class="btn-row">
+        <a href="tel:6287113334" class="btn call">Call</a>
+        <a href="https://wa.me/916287113334" class="btn whatsapp">WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-type="2bhk">
+      <span class="tag">2BHK • Sakchi</span>
+      <h3>Modern Apartment</h3>
+      <p class="rented">RENTED</p>
+      <p class="price">₹12,000 / month</p>
+
+      <div class="btn-row">
+        <a href="tel:6287113334" class="btn call">Call</a>
+        <a href="https://wa.me/916287113334" class="btn whatsapp">WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-type="1bhk">
+      <span class="tag">1BHK • Dimna Road</span>
+      <h3>Budget Studio Apartment</h3>
+      <p class="rented">RENTED</p>
+      <p class="price">₹8,000 / month</p>
+
+      <div class="btn-row">
+        <a href="tel:6287113334" class="btn call">Call</a>
+        <a href="https://wa.me/916287113334" class="btn whatsapp">WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-type="shop">
+      <span class="tag">Shop • Sanjay Market</span>
+      <h3>Commercial Shop Space</h3>
+      <p class="rented">RENTED</p>
+      <p class="price">₹15,000 / month</p>
+
+      <div class="btn-row">
+        <a href="tel:6287113334" class="btn call">Call</a>
+        <a href="https://wa.me/916287113334" class="btn whatsapp">WhatsApp</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <h2>Contact Owner</h2>
+  <p>📞 6287113334</p>
+</section>
+
+<footer>
+  Paul Properties • Jamshedpur • All Listings Currently Rented
+</footer>
+
+<script>
+function filterData(){
+  let value=document.getElementById("filter").value;
+  let cards=document.querySelectorAll(".card");
+
+  cards.forEach(c=>{
+    if(value==="all" || c.dataset.type===value){
+      c.style.display="block";
+    }else{
+      c.style.display="none";
+    }
+  });
+}
+</script>
+
+</body>
+</html>
